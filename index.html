@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ws://127.0.0.1:*">
+  <title>Waterly</title>
+  <link rel="icon" href="./pip.png">
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <div id="reef" aria-hidden="true"></div>
+  <div id="stage" role="img" aria-label="Water comparison"></div>
+  <header class="caption">
+    <img class="duck" src="./pip.png" alt="">
+    <span>Waterly</span>
+    <button id="preview" hidden title="Edit preview · ⇧⌘D">Preview</button>
+    <div class="window-buttons">
+      <button data-window="minimize" title="Minimize" aria-label="Minimize"><i data-lucide="minus"></i></button>
+      <button data-window="maximize" title="Maximize or restore" aria-label="Maximize or restore"><i data-lucide="square"></i></button>
+      <button data-window="close" title="Close" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="widget" aria-label="Codex water estimate">
+      <div class="command-bar">
+        <nav aria-label="Time period">
+          <button data-period="day"><span>Today</span></button>
+          <button data-period="week" aria-label="This week"><span>This </span><span>week</span></button>
+          <button data-period="month" aria-label="This month" aria-pressed="true"><span>This </span><span>month</span></button>
+          <button data-period="year" aria-label="This year"><span>This </span><span>year</span></button>
+          <button data-period="custom" aria-label="Custom date range" aria-haspopup="dialog" title="Custom date range"><i data-lucide="calendar-days"></i><span>Range</span></button>
+        </nav>
+        <button id="refresh" aria-label="Refresh Codex usage" title="Refresh Codex usage"><i data-lucide="refresh-cw"></i></button>
+        <button id="method" title="How it works" aria-label="How it works">?</button>
+      </div>
+      <div class="summary">
+        <div id="history-loading" role="status" hidden>Reading local history…</div>
+        <div class="reading" aria-live="polite">
+          <img class="spring" src="./spring.png" alt="">
+          <h1>Estimated water use</h1>
+          <div class="total"><span id="amount">—</span><span id="unit"></span></div>
+          <div class="equivalence" id="equivalence">Reading local usage…</div>
+        </div>
+        <div class="activity">
+          <div class="activity-head">
+            <h2>Codex activity</h2>
+            <span id="prompts"></span>
+          </div>
+          <div id="chart" aria-label="Prompts over time"></div>
+          <div id="month-axis" aria-hidden="true" hidden></div>
+          <div class="subline"><span id="dates"></span><span id="tokens"></span></div>
+        </div>
+        <button id="status" hidden></button>
+      </div>
+    </section>
+    <figure>
+      <div id="model-area"></div>
+      <figcaption id="fill" hidden>
+        <button id="prev" title="Previous container" aria-label="Previous container"><i data-lucide="chevron-left"></i></button>
+        <span id="vessel-title"></span><span id="fill-detail"></span>
+        <button id="next" title="Next container" aria-label="Next container"><i data-lucide="chevron-right"></i></button>
+      </figcaption>
+    </figure>
+  </main>
+
+  <aside id="pip">
+    <button class="duck-pond" aria-label="Talk to Pip" title="Talk to Pip"><img class="duck" src="./pip.png" alt=""></button>
+    <div class="tip" aria-live="polite"><strong id="condition"></strong><span id="remark"></span></div>
+  </aside>
+
+  <div id="peek" hidden aria-hidden="true">
+    <div class="peek-title"></div>
+    <div class="peek-image"><canvas width="384" height="240"></canvas></div>
+    <div class="peek-result"></div>
+  </div>
+  <footer>
+    <button id="orb" aria-label="Waterly menu" title="Waterly" aria-expanded="false" aria-controls="start-menu"><img class="duck" src="./pip.png" alt=""></button>
+    <div id="vessels" role="group" aria-label="Compare volume with"></div>
+    <div class="tray">
+      <button id="tray-help" title="Using Waterly" aria-label="Using Waterly"><i data-lucide="circle-help"></i></button>
+      <button id="night" aria-label="Dark mode" aria-pressed="false"><span></span></button>
+      <button class="clock" id="clock" aria-label="Date and time" aria-expanded="false" aria-controls="calendar"><time id="time"></time><time id="date"></time></button>
+      <button id="desktop" aria-label="Show lagoon" title="Show lagoon" aria-pressed="false"></button>
+    </div>
+  </footer>
+  <section id="start-menu" aria-label="Waterly menu" hidden>
+    <div class="programs">
+      <div class="program-list" id="shortcuts"></div>
+      <div class="menu-actions">
+        <button data-launch="refresh"><i data-lucide="refresh-cw"></i> Refresh usage</button>
+        <button data-launch="debug"><i data-lucide="sliders-horizontal"></i> Debug menu <kbd>⇧⌘D</kbd></button>
+      </div>
+    </div>
+    <div class="menu-side">
+      <div class="portrait"><img class="duck" src="./pip.png" alt=""></div>
+      <h2>Waterly</h2>
+      <button data-launch="day">Today</button>
+      <button data-launch="week">This week</button>
+      <button data-launch="month">This month</button>
+      <button data-launch="year">This year</button>
+      <button data-launch="custom">Date range…</button>
+      <hr>
+      <button data-launch="night"><span id="theme-label">Dark mode</span></button>
+      <button data-launch="lagoon">Show lagoon</button>
+      <button data-launch="help">How it works</button>
+      <button data-launch="close"><i data-lucide="power"></i> Close Waterly</button>
+    </div>
+  </section>
+  <section id="calendar" aria-label="Date and time" hidden>
+    <div class="calendar-client">
+      <button id="today" title="Return to today"></button>
+      <div>
+        <div class="month-nav">
+          <button id="back-month" aria-label="Previous month">◀</button>
+          <strong id="month-title"></strong>
+          <button id="next-month" aria-label="Next month">▶</button>
+        </div>
+        <div id="days"></div>
+      </div>
+      <div class="time-face">
+        <div id="dial"><b></b><b></b><b></b></div>
+        <time id="local-clock"></time>
+      </div>
+    </div>
+  </section>
+
+  <dialog aria-labelledby="help-title">
+    <div class="modal-head">
+      <h2 id="help-title"><img src="./pip.png" alt="">Waterly Help</h2>
+      <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <div class="help-client">
+      <div class="help-banner"><img src="./spring.png" alt=""><strong>Waterly</strong><span id="version"></span></div>
+      <div class="topics" role="group" aria-label="Help topics">
+        <button aria-controls="calculation" aria-pressed="true">Water estimate</button>
+        <button aria-controls="activity" aria-pressed="false">Local activity</button>
+        <button aria-controls="guide" aria-pressed="false">Using Waterly</button>
+      </div>
+      <div class="detail">
+        <section id="calculation">
+          <label for="scope">What should the estimate include?</label>
+          <select id="scope">
+            <option value="combined">Onsite cooling + electricity</option>
+            <option value="low">Cooling + electricity without hydropower</option>
+            <option value="direct">Onsite cooling only</option>
+          </select>
+          <div class="formula" id="formula"></div>
+          <p id="assumption"></p>
+          <p>Waterly multiplies your prompt count by a July 2026 average across ChatGPT and Codex. The result depends on the model, workload, cooling system and power grid. It excludes training and manufacturing.</p>
+          <button class="source" data-link="paper">OpenAI study · Table 1 <i data-lucide="arrow-up-right"></i></button>
+        </section>
+        <section id="activity" hidden>
+          <h3>Codex activity on this Mac</h3>
+          <p id="local"></p>
+          <p>Each top-level request counts once, including its tool calls and subagents. Token counts cover main sessions. They give context for the chart and don’t affect the estimate.</p>
+          <p>Weeks start on Monday. This year starts on January 1. Choose Range to include both dates in your local time zone. Only activity still in your local logs counts.</p>
+          <p>Waterly checks for new activity every five minutes while visible.</p>
+          <p>Only totals and dates reach this window. Your logs stay on this device.</p>
+        </section>
+        <section id="guide" hidden>
+          <h3>Explore the water</h3>
+          <p>Hover over a taskbar icon to preview a different container. Click to switch. The last container holds any remainder. The pool measures 50 × 25 × 2 m.</p>
+          <p>Drag to rotate, scroll to zoom and right-drag to pan. Double-click to reset. Click the far right of the taskbar to hide or restore the readings.</p>
+          <h3>Life in the lagoon</h3>
+          <p>The lagoon clouds over above 5 L per month, prorated through today for the current week, month and year. <span id="weather-limits"></span> The weather illustrates estimated use and doesn’t measure pollution.</p>
+          <p>Press ⇧⌘D to preview other amounts without changing your logs.</p>
+        </section>
+      </div>
+      <div class="help-actions"><button id="done">OK</button></div>
+    </div>
+  </dialog>
+  <dialog id="history" aria-labelledby="history-title">
+    <div class="modal-head">
+      <h2 id="history-title"><img src="./pip.png" alt="">Choose a date range</h2>
+      <button type="button" id="history-close" aria-label="Close"><i data-lucide="x"></i></button>
+    </div>
+    <form class="help-client">
+      <div class="topics" role="group" aria-label="Quick ranges">
+        <button type="button" data-span="7">Last 7 days</button>
+        <button type="button" data-span="30">Last 30 days</button>
+        <button type="button" data-span="365">Last 365 days</button>
+        <button type="button" data-span="previous">Last year</button>
+      </div>
+      <div class="range-fields">
+        <label>From<input type="date" required id="range-from"></label>
+        <label>Through<input type="date" required id="range-through"></label>
+      </div>
+      <div class="range-months">
+        <button type="button" id="earlier" aria-label="Previous month">◀</button>
+        <button type="button" id="later" aria-label="Next month">▶</button>
+        <section></section><section></section>
+      </div>
+      <div class="help-actions">
+        <span role="status" id="range-info"></span>
+        <button id="apply-range" type="submit">Apply</button>
+        <button type="button" id="cancel-range">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

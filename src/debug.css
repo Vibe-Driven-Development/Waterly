@@ -1,0 +1,123 @@
+#water-debug {
+  --wd-ink:#14314c;
+  --wd-text:#345676;
+  --wd-edge:#adbcca;
+  --wd-btn:linear-gradient(#fcfdff,#e9f1f7 48%,#d1dfeb 50%,#e4edf4);
+  --wd-bg:#f7f9fc;
+  --wd-input:#fff;
+  --wd-ribbon:linear-gradient(#f3faff,#d6e8f9);
+  --wd-bevel:#fff;
+  position:fixed;
+  top:10vh;
+  right:24px;
+  z-index:1000;
+  width:min(324px,98vw);
+  padding:0 6px 6px;
+  box-sizing:border-box;
+  color:var(--wd-ink);
+  background:linear-gradient(115deg,#ffffff9c,#afd8f47a 17%,#e5f9ff9e 26%,#acd4ed99 27%,#6cb0e4a8 81%),linear-gradient(#abdbff75,#5793c75e);
+  backdrop-filter:blur(16px) saturate(1.35);
+  border:1px solid #122e47aa;
+  border-radius:8px;
+  box-shadow:inset 0 0 0 1px #ffffffa8,0 10px 36px #00112366,0 2px 5px #0011236e;
+  text-shadow:none;
+  font:13px/1.35 "Segoe UI",Tahoma,Arial,sans-serif;
+  -webkit-app-region:no-drag;
+  pointer-events:auto;
+  color-scheme:light;
+}
+html[data-night=true] #water-debug {
+  --wd-ink:#ecf7ff;
+  --wd-text:#b9d8ed;
+  --wd-edge:#516d88;
+  --wd-btn:linear-gradient(#456483,#344e6c 48%,#233d55 50%,#334f6c);
+  --wd-bg:#142334;
+  --wd-input:#0a1726;
+  --wd-ribbon:linear-gradient(#264866,#20344d);
+  --wd-bevel:#ffffff32;
+  background:linear-gradient(115deg,#648db99c,#2e527a88 17%,#6e96be92 26%,#2b4e7385 27%,#0c2032b0 81%);
+  color-scheme:dark;
+}
+#water-debug .wd-frame {display:flex;height:32px;align-items:flex-start}
+#wd-title {
+  display:flex;align-items:center;gap:6px;flex:1;
+  height:100%;padding-left:2px;color:#061828;
+  text-shadow:0 0 4px white,0 0 7px white,0 0 10px white;
+  cursor:move;touch-action:none;
+}
+#wd-title :is(img,canvas) {width:21px;height:21px;pointer-events:none}
+#water-debug button {
+  border:1px solid var(--wd-edge);
+  border-radius:3px;
+  padding:4px 9px;
+  background:var(--wd-btn);
+  color:var(--wd-ink);
+  box-shadow:inset 0 0 0 1px var(--wd-bevel);
+  font:inherit;
+  cursor:pointer;
+  line-height:17px;
+}
+#water-debug button:hover:not(:disabled) {
+  border-color:#3686b7;
+  background:linear-gradient(#f0faff,#d5f1ff 48%,#a8ddfa 50%,#c8edfb);
+  color:#19324e;
+}
+#water-debug button:active:not(:disabled) {box-shadow:inset 0 2px 5px #0059876b}
+#water-debug button:disabled {opacity:.58;cursor:default}
+#water-debug #wd-close {
+  padding:0;width:43px;height:22px;color:white;
+  background:linear-gradient(#f59c87,#d7654b 48%,#b4371e 50%,#d25331);
+  border:1px solid #724731;border-top:0;border-radius:0 0 5px 5px;
+  box-shadow:inset 0 0 0 1px #ffffff75,0 1px #ffffff6e;
+  text-shadow:0 1px 2px #40170e;
+  font:bold 18px/18px Arial,sans-serif;
+}
+#water-debug #wd-close:hover {filter:brightness(1.18);box-shadow:0 0 9px #ff3800}
+#water-debug .wd-client {
+  overflow:auto;
+  max-height:calc(100dvh - 88px);
+  background:var(--wd-bg);
+  border:1px solid #304c64;
+  box-shadow:0 0 0 1px #ffffff75;
+}
+#water-debug .wd-status,#water-debug .wd-line,#water-debug .wd-bottom {
+  display:flex;gap:8px;align-items:center;justify-content:space-between;
+}
+#water-debug .wd-status,#water-debug .wd-bottom {
+  color:var(--wd-text);
+  padding:9px 13px;
+  background:var(--wd-ribbon);
+  border-bottom:1px solid var(--wd-edge);
+  font-size:12px;
+}
+#wd-mode {display:flex;align-items:center;gap:6px;font-weight:bold}
+#wd-mode::before {
+  content:'';width:9px;height:9px;border-radius:50%;
+  background:radial-gradient(circle at 36% 22%,white,#afe973 15%,#47a408 58%,#336809);
+  box-shadow:0 1px 2px #10223070;
+}
+.wd-preview #wd-mode::before {
+  background:radial-gradient(circle at 36% 22%,white,#ffe580 15%,#ef9524 58%,#a86717);
+}
+#water-debug .wd-body {padding:13px}
+#water-debug label {font-weight:600}
+#water-debug input[type=range] {min-width:0;display:block;width:100%;accent-color:#1386ce;cursor:pointer;margin:8px 0 4px}
+#water-debug #wd-liters {
+  flex:1;min-width:0;font-variant-numeric:tabular-nums;font:inherit;user-select:text;
+  color:var(--wd-ink);background:var(--wd-input);border:1px solid var(--wd-edge);border-top-color:#7896b0;
+  box-shadow:inset 0 1px 2px #14324f26;padding:4px 5px;
+}
+#water-debug #wd-volume {margin:9px 0 3px}
+#wd-error {margin-top:4px;color:#db4926;font-size:12px}
+#water-debug .wd-presets {display:flex;gap:4px;margin-top:8px}
+#water-debug .wd-presets button {flex:auto;padding:3px 6px;font-size:12px;white-space:nowrap}
+#water-debug .wd-weather button {flex:1;flex-direction:column;gap:0;padding-inline:2px}
+#water-debug .wd-weather span {font-size:11px;color:var(--wd-text)}
+#water-debug .wd-divider {border-top:1px solid var(--wd-edge);padding-top:10px;margin-top:12px}
+#water-debug .wd-line:first-child {margin-bottom:9px}
+#water-debug .wd-ends {font-size:12px;color:var(--wd-text)}
+#wd-percent {color:var(--wd-text);font-weight:400;margin-left:4px}
+#water-debug .wd-night {display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:400}
+#wd-dark {margin:0;accent-color:#1677b8}
+#water-debug .wd-bottom {border-top:1px solid var(--wd-edge);border-bottom:none}
+#water-debug .wd-bottom span {font-size:11px}

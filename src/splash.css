@@ -1,0 +1,40 @@
+body:has(> .waterly-splash) > :not(.waterly-splash) {interactivity:inert}
+.waterly-splash {
+  position:fixed;inset:0;z-index:2000;display:grid;place-items:center;align-content:center;
+  color:white;padding-bottom:6vh;-webkit-app-region:drag;transition:opacity .35s ease;
+  background:
+    radial-gradient(ellipse 45% 65% at 50% 36%,#6cd9ff7d,transparent),
+    linear-gradient(176deg,#052e72a3,#05519f6e 53%,#002759e8),
+    url('/day.png') center 20%/100% 182%,#06528d;
+}
+[data-night=true] .waterly-splash {
+  background:radial-gradient(ellipse 41% 46% at 50% 35%,#1474ba9c,#01174552),
+    linear-gradient(#010f2878,#071f6073 36%,#010e2eeb),
+    url('/night.png') center 18%/100% 180%,#011332;
+}
+.waterly-splash.is-ready {opacity:0}
+.splash-pond {
+  position:relative;isolation:isolate;width:clamp(132px,20vh,248px);aspect-ratio:1;
+  border-radius:50%;border:1px solid #082758;
+  background:radial-gradient(ellipse 50% 35% at 50% 92%,#caffff,#20f3ff87 54%,transparent),
+    radial-gradient(circle at 50% 18%,#93eaff,#076ed0 45%,#00377f 76%,#047ecb);
+  box-shadow:inset 0 0 0 2px #e9ffffab,inset 0 0 10px 3px #9ce5ff,0 0 0 1px #ffffff70,0 6px 15px #00286099,0 0 50px #b1ffff93;
+  display:grid;place-items:center;animation:surface .65s ease-out
+}
+.splash-pond::after {content:"";position:absolute;inset:2% 9% 55%;border-radius:50% 50% 50% 50% / 84% 84% 26% 26%;background:linear-gradient(#ffffffde,transparent)}
+.splash-pond :is(img,canvas) {width:88%;height:88%;filter:drop-shadow(0 6px 5px #0021559c);animation:bob 2s ease-in-out infinite}
+.splash-pond i {position:absolute;inset:0;animation:orbit 2.9s ease-in-out infinite;transform:rotate(var(--angle,0deg))}
+.splash-pond i:nth-of-type(2){--angle:90deg;color:#a7faff}
+.splash-pond i:nth-of-type(3){--angle:180deg;color:#c4ff87}
+.splash-pond i:nth-of-type(4){--angle:270deg;color:#ffdc76}
+.splash-pond i::before{content:"";position:absolute;top:-2%;left:48%;width:4%;aspect-ratio:1;border-radius:50%;background:white;box-shadow:0 0 5px 2px,0 0 11px 4px,0 0 22px 7px}
+.waterly-splash strong {font:300 clamp(45px,7.2vh,82px)/1.12 "Segoe UI Light","Myriad Pro","Helvetica Neue",sans-serif;letter-spacing:-.04em;margin-top:1.35vh;text-shadow:0 2px 6px #012b65,0 0 16px #88daff}
+.waterly-splash p {font-size:clamp(14px,2vh,21px);margin-top:11px;text-shadow:0 1px 4px #001336}
+.loader-rim {height:15px;width:clamp(220px,30vh,332px);border:1px solid #041938;box-shadow:0 1px #fff9,inset 0 1px 3px #000b;border-radius:5px;background:linear-gradient(#062240,#20527a);margin-top:2.5vh;padding:2px;overflow:hidden}
+.loader-rim div {height:100%;border-radius:2px;animation:drift 1.4s ease-in-out infinite;box-shadow:0 0 7px #aaff6b;
+  background:repeating-linear-gradient(90deg,transparent 0 10px,#0b561f80 10px 12px),linear-gradient(#e4ffac,#9df965 45%,#29b82d 51%,#85f640)}
+@keyframes surface {from{transform:scale(.9);opacity:.78}}
+@keyframes orbit {to{transform:rotate(calc(var(--angle,0deg) + 1turn))}}
+@keyframes bob {0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-3%) rotate(-3deg)}}
+@keyframes rings {from{transform:scale(.8);opacity:.9}to{transform:scale(1.55);opacity:0}}
+@keyframes drift {from {transform:translateX(-85%)}75%,100%{transform:translateX(0)}}

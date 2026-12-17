@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+release/
+.DS_Store
+*.log
+/Waterly.png
+/Waterly-*.png
+/Waterly-*.mp4

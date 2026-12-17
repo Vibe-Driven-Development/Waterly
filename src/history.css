@@ -1,0 +1,33 @@
+#history-loading {
+  position:absolute;z-index:3;inset:0;display:grid;place-items:center;
+  color:var(--ink);font-size:1.05em;background:color-mix(in srgb,var(--client) 86%,transparent);
+  animation:wait-for-history .18s step-end
+}
+@keyframes wait-for-history {from {opacity:0}}
+#history {width:560px}
+#history .topics {padding:5px 10px;justify-content:space-around}
+.range-fields,.range-months {display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:13px 17px}
+.range-fields label {color:var(--accent);display:grid;gap:4px}
+.range-fields input {
+  min-width:0;font:inherit;font-variant-numeric:tabular-nums;padding:4px 8px;
+  border:1px solid var(--fine);border-radius:2px;color:var(--ink);box-shadow:inset 0 1px 3px #00132826
+}
+.range-months {position:relative}
+.range-months section {padding:6px 9px 9px;border:1px solid var(--fine);background:linear-gradient(#5493c710,#fff0)}
+.range-months h3 {font-size:1.07em;font-weight:500;color:var(--accent);text-align:center;line-height:1.8}
+.range-months section div {display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1.85em);text-align:center}
+.range-months span {color:var(--sub);font-size:.91em;line-height:1.8;border-bottom:1px solid var(--fine);margin-bottom:3px}
+.range-months button {font-variant-numeric:tabular-nums;border:1px solid transparent}
+#earlier,#later {position:absolute;top:6px;font-size:12px;width:29px;height:29px}
+#earlier {left:7px}
+#later {right:7px}
+.range-months button:disabled {opacity:.32}
+.range-months .within {background:#4ca8ec33}
+.range-months button[aria-current=date] {border-color:#da7e12}
+.range-months button[aria-pressed=true] {color:#fff;background:linear-gradient(#4caff4,#166db1);border-color:#0d5894;text-shadow:0 1px 2px #04204c}
+.range-months button:enabled:hover {color:#063769;background:linear-gradient(#eafaff,#8ed5ff);border-color:#1d85d2;box-shadow:inset 0 0 0 1px white}
+#range-info {margin-right:auto;font-size:.94em;color:var(--sub)}
+#range-info.invalid {color:#b62a13}
+[data-night=true] #range-info.invalid {color:#ffa691}
+#history .help-actions button {min-width:80px;border:1px solid var(--fine)}
+#history .help-actions button:disabled {opacity:.5}

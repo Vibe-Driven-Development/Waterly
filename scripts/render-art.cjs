@@ -1,0 +1,27 @@
+const {app,BrowserWindow,nativeImage}=require('electron')
+const fs=require('node:fs')
+const path=require('node:path')
+const dir=path.resolve(__dirname,'../build/art')
+app.on('window-all-closed',()=>{})
+app.whenReady().then(async()=>{
+  fs.writeFileSync(path.join(dir,'index.html'),'<meta charset="utf-8"><script defer src="artwork.js"></script>')
+  const canvas=new BrowserWindow({show:false,width:1536,height:946,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false}})
+  canvas.webContents.on('console-message',details=>{if(details.level==='error')console.error(details.message)})
+  await canvas.loadFile(path.join(dir,'index.html'))
+  const data=await canvas.webContents.executeJavaScript('window.artwork')
+  if(!data)throw new Error('The artwork renderer did not produce an image')
+  const duck=nativeImage.createFromDataURL(data.duck)
+  fs.writeFileSync('Waterly-models.png',nativeImage.createFromDataURL(data.sheet).toPNG())
+  fs.writeFileSync('public/pip.png',duck.resize({width:512}).toPNG())
+  const pack=(type,data)=>{
+    const header=Buffer.alloc(8)
+    header.write(type)
+    header.writeUInt32BE(data.length+8,4)
+    return Buffer.concat([header,data])
+  }
+  const sizes={icp4:16,icp5:32,icp6:64,ic07:128,ic08:256,ic09:512,ic10:1024}
+  const images=Object.entries(sizes).map(([tag,width])=>pack(tag,duck.resize({width}).toPNG()))
+  fs.writeFileSync('build/Waterly.icns',pack('icns',Buffer.concat(images)))
+  canvas.destroy()
+  app.quit()
+}).catch(error=>{ console.error(error);app.exit(1) })

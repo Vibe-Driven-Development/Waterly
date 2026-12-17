@@ -1,7 +1,7 @@
 {
   "name": "waterly",
   "productName": "Waterly",
-  "version": "0.8.2",
+  "version": "1.0.0",
   "description": "A local, visual estimate of water used for Codex inference",
   "private": true,
   "main": "build/electron/main.js",
